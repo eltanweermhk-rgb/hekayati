@@ -16,8 +16,8 @@ android {
         versionCode = 1
         versionName = "0.1.0"
 
-        // Real phones are arm64; x86_64 is for the Android Studio emulator.
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        // Phones are arm64. Add "x86_64" here to run on the Android Studio emulator.
+        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     buildTypes {
