@@ -101,13 +101,13 @@ class CutoutViewModel(private val container: AppContainer) : ViewModel() {
             viewModelScope.launch {
                 val m = withContext(Dispatchers.Default) { DrawingProcessor.autoMask(img) }
                 autoMask = m.copy(Bitmap.Config.ALPHA_8, false)
-                setMask(m)
+                applyMask(m)
                 busy = false
             }
         }
     }
 
-    private fun setMask(m: Bitmap) {
+    private fun applyMask(m: Bitmap) {
         mask = m
         maskCanvas = AndroidCanvas(m)
         version++
@@ -132,13 +132,13 @@ class CutoutViewModel(private val container: AppContainer) : ViewModel() {
     fun undo() {
         val previous = undoStack.removeLastOrNull() ?: return
         undoCount = undoStack.size
-        setMask(previous)
+        applyMask(previous)
     }
 
     fun resetToAuto() {
         val auto = autoMask ?: return
         beginStroke()
-        setMask(auto.copy(Bitmap.Config.ALPHA_8, true))
+        applyMask(auto.copy(Bitmap.Config.ALPHA_8, true))
     }
 
     fun save(onSaved: () -> Unit) {
